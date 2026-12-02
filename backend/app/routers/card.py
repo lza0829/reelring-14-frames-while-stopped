@@ -17,7 +17,9 @@ def cards():
                       (SELECT COUNT(*) FROM segments s
                        WHERE s.camera_id=m.camera_id AND s.state='写入中') AS writing,
                       (SELECT COUNT(*) FROM segments s
-                       WHERE s.camera_id=m.camera_id AND s.state='空洞') AS holes
+                       WHERE s.camera_id=m.camera_id AND s.state='空洞') AS holes,
+                      (SELECT COUNT(*) FROM pending_frames p
+                       WHERE p.camera_id=m.camera_id AND p.state='寄存') AS pending
                FROM media_cards m JOIN cameras c ON c.id=m.camera_id
                ORDER BY m.id"""
         ).fetchall()
@@ -27,6 +29,7 @@ def cards():
 class RuleIn(BaseModel):
     frames_per_seg: int
     full_policy: str
+    stopped_policy: str | None = None
 
 
 @router.get("/环规")
@@ -41,9 +44,17 @@ def save_rules(body: RuleIn):
         raise HTTPException(400, "每段帧数要在 2 到 30")
     if body.full_policy not in ("覆盖最旧", "停录"):
         raise HTTPException(400, "卡满策略只能是覆盖最旧或停录")
+    if body.stopped_policy is not None and body.stopped_policy not in ("丢弃", "寄存"):
+        raise HTTPException(400, "停录来帧去向只能是『丢弃』或『寄存』")
     with db() as conn:
-        conn.execute(
-            "UPDATE ring_rules SET frames_per_seg=?, full_policy=? WHERE id=1",
-            (body.frames_per_seg, body.full_policy),
-        )
+        if body.stopped_policy is None:
+            conn.execute(
+                "UPDATE ring_rules SET frames_per_seg=?, full_policy=? WHERE id=1",
+                (body.frames_per_seg, body.full_policy),
+            )
+        else:
+            conn.execute(
+                "UPDATE ring_rules SET frames_per_seg=?, full_policy=?, stopped_policy=? WHERE id=1",
+                (body.frames_per_seg, body.full_policy, body.stopped_policy),
+            )
         return row_dict(conn.execute("SELECT * FROM ring_rules WHERE id=1").fetchone())

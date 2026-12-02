@@ -189,6 +189,57 @@ th { color: var(--muted); font-weight: 700; }
 .tag-未提交 { background: #fff; border: 1px dashed var(--magenta); color: var(--magenta-deep); }
 .tag-已提交 { background: var(--lime); }
 .tag-作废 { color: var(--muted); }
+.tag-寄存 { background: #e8a33d; color: #241c22; }
+.tag-拒绝 { background: var(--magenta-deep); color: #fff; }
+.tag-入段 { background: #fff; border: 1px solid var(--line); color: var(--ink); }
+.hint { color: var(--muted); font-size: 0.88rem; line-height: 1.55; margin: 0.2rem 0 0.6rem; }
+.ok-line { color: #3f6b1f; font-weight: 700; }
+.hint-inline { color: var(--muted); font-size: 0.86rem; }
+.pending-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+}
+.pending-num { color: #b06d12; font-size: 1.02rem; }
+.receipt-card {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 5px;
+  padding: 0.55rem 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.92rem;
+}
+.receipt-card p { margin: 0.15rem 0; }
+.mini-table { font-size: 0.85rem; margin-top: 0.3rem; }
+.ledger-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.6fr);
+  gap: 1.1rem;
+  margin-top: 0.4rem;
+}
+.ledger-grid h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.98rem;
+}
+.receipt-table { font-size: 0.82rem; }
+.receipt-table th, .receipt-table td { padding: 0.3rem 0.35rem; vertical-align: top; }
+.reason-cell {
+  max-width: 22rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+button:disabled { opacity: 0.55; cursor: not-allowed; }
 @media (max-width: 760px) {
   .dial-wrap { grid-template-columns: 1fr; }
+  .ledger-grid { grid-template-columns: 1fr; }
+  .reason-cell { max-width: 12rem; }
 }

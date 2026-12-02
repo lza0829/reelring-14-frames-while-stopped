@@ -13,7 +13,7 @@ export default function CardFace() {
       {err && <p className="err">{err}</p>}
       <table>
         <thead>
-          <tr><th>卡</th><th>机位</th><th>槽数</th><th>已封口</th><th>在写</th><th>空洞</th><th>录制</th></tr>
+          <tr><th>卡</th><th>机位</th><th>槽数</th><th>已封口</th><th>在写</th><th>空洞</th><th>寄存</th><th>录制</th></tr>
         </thead>
         <tbody>
           {rows.map((r) => (
@@ -24,6 +24,7 @@ export default function CardFace() {
               <td>{r.sealed}</td>
               <td>{r.writing}</td>
               <td>{r.holes}</td>
+              <td>{r.pending > 0 ? <span className="tag tag-寄存">{r.pending}</span> : 0}</td>
               <td><span className={`tag tag-${r.rec_state}`}>{r.rec_state}</span></td>
             </tr>
           ))}

@@ -26,6 +26,13 @@ export default function RingFace() {
           ))}
         </select>
         {face && <span>卡满策略 {face.rules.full_policy} · 每段 {face.rules.frames_per_seg} 帧</span>}
+        {face && (
+          <span className="pending-strip">
+            停录来帧去向「{face.pending_policy || face.rules.stopped_policy || "丢弃"}」·
+            本机位名下寄存 <b className={face.pending_count ? "pending-num" : ""}>{face.pending_count ?? 0}</b> 帧
+            {face.pending_count > 0 && <span className="tag tag-寄存">开录先吃</span>}
+          </span>
+        )}
       </div>
       {err && <p className="err">{err}</p>}
       {face && (

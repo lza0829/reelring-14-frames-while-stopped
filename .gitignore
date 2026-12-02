@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Node / 前端构建
+node_modules/
+frontend/dist/
+
+# 本地圆盘与运行产物
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# 脚本运行产物（证据日志除外）
+/tmp/

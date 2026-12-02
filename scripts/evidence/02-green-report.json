@@ -1,0 +1,37 @@
+{
+  "at": "2026-12-02T14:44:41",
+  "policies": [
+    "丢弃",
+    "寄存"
+  ],
+  "backend_dir": "/workspace/backend",
+  "total": 135,
+  "passed": 135,
+  "failed": 0,
+  "skipped": 1,
+  "failures": [],
+  "measured": {
+    "丢弃": {
+      "A": {
+        "new_frames": 1,
+        "new_seg_id": 4,
+        "port": 42953
+      },
+      "B": {
+        "new_frames": 1,
+        "new_seg_id": 3
+      }
+    },
+    "寄存": {
+      "A": {
+        "new_frames": 3,
+        "new_seg_id": 6,
+        "port": 42767
+      },
+      "B": {
+        "new_frames": 3,
+        "new_seg_id": 3
+      }
+    }
+  }
+}

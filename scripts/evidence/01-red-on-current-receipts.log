@@ -1,0 +1,223 @@
+环录匣 · 停录来帧走查（寄存脚本）
+后端目录: /workspace/backend
+运行目录: /tmp/reelring-script-runs
+本次去向: ['丢弃', '寄存']
+Python: /tmp/reelring-venv/bin/python
+
+===== 走查 A（页面主剧本，随仓初始圆盘）去向=丢弃 =====
+  [PASS] A/丢弃 服务健康
+  [FAIL] A/丢弃 环规可把停录来帧去向切到「丢弃」
+         └─ status=200 rule={'id': 1, 'frames_per_seg': 4, 'full_policy': '覆盖最旧'}（旧代码没有 stopped_policy 字段时这里会红）
+  [PASS] A/丢弃 圆盘可读
+  [PASS] A/丢弃 前置：前挡两段旧封口均 4 帧、索引已提交
+  [PASS] A/丢弃 前置：后挡尚无片段
+  [PASS] A/丢弃 后挡开录（后挡这段时间仍在录）
+  [PASS] A/丢弃 后挡第 1 帧进后挡自己的段（回执 frames=1）
+  [PASS] A/丢弃 后挡第 2 帧进后挡自己的段（回执 frames=2）
+  [PASS] A/丢弃 后挡两帧只出现在后挡唯一新段（frames=2），不进前挡
+  [PASS] A/丢弃 后挡在录帧不产生寄存账
+  [PASS] A/丢弃 后挡送帧期间前挡旧封口段指纹不变
+  [PASS] A/丢弃 前挡按停录
+  [PASS] A/丢弃 丢弃去向：停录第 1 帧被拒绝（409 回执），账上不留帧
+  [PASS] A/丢弃 丢弃去向：停录第 2 帧被拒绝（409 回执），账上不留帧
+  [FAIL] A/丢弃 丢弃去向：寄存账为空
+         └─ pending=None
+  [FAIL] A/丢弃 采集回执记录两条『拒绝/丢弃』，停录送帧被拒可查
+         └─ receipts=[]
+  [PASS] A/丢弃 停录两帧后：旧封口段帧数/状态/封口时间与已提交索引逐字段不变
+  [PASS] A/丢弃 片段册（页面 /片段）里旧段仍是 4 帧、已封口、索引已提交
+  [PASS] A/丢弃 寄存帧没有变成一段写入中（停录期间前挡无写入中段）
+  [PASS] A/丢弃 环面前挡寄存数为 0
+  [PASS] A/丢弃 登记断笔测试机位
+  [PASS] A/丢弃 门槛数量的一笔送到一半断开：片段/寄存/回执都回到这笔之前
+  [SKIP] A/丢弃 门槛足帧封口走查（仅寄存去向）
+  [PASS] A/丢弃 前挡重新开录
+  [PASS] A/丢弃 丢弃去向无寄存可吃：开录本身不开段，前挡仍是原来两段
+  [PASS] A/丢弃 开录后再送一帧：新段帧数=1（只从开录后的这一帧算起），实测=1
+  [FAIL] A/丢弃 入段采集回执带统一『回执=入段』标记（回执账与片段同笔）
+         └─ resp={'id': 4, 'camera_id': 1, 'slot_no': 2, 'seq': 3, 'state': '写入中', 'frames': 1, 'index_state': '未提交', 'opened_at': '2026-12-02T06:34:31Z', 'sealed_at': None}
+  [PASS] A/丢弃 全程结束：旧封口段帧数与已提交索引仍是已提交
+  [PASS] A/丢弃 新段是新 id，没有改写旧段索引
+  [PASS] A/丢弃 后挡自己的段始终只有那两帧
+  [PASS] A/丢弃 进程拉起后服务健康
+  [PASS] A/丢弃 重启后机位状态仍在（前/后挡录制中）
+  [PASS] A/丢弃 重启后旧段仍是 4 帧已封口、索引仍已提交
+  [PASS] A/丢弃 重启后新段结果还在：frames=1
+  [PASS] A/丢弃 重启后后挡段仍在且帧数不变
+  [FAIL] A/丢弃 重启后采集回执账还在（条数 0）
+         └─ api_count=None disk_count=0
+
+===== 走查 B（停录后来帧专条：前挡仅一段 4 帧已封口）去向=丢弃 =====
+  [PASS] B/丢弃 服务健康
+  [FAIL] B/丢弃 前置圆盘环规去向=丢弃
+         └─ rule={'id': 1, 'frames_per_seg': 4, 'full_policy': '覆盖最旧'}
+  [PASS] B/丢弃 前置：前挡恰好一段 4 帧已封口、索引已提交、机位停录
+  [PASS] B/丢弃 前挡机位状态=停录
+  [PASS] B/丢弃 两帧发送中途掐断：旧段帧数不变、寄存数/封口数/回执都回到这笔之前
+  [PASS] B/丢弃 丢弃去向：停录第 1 帧已拒绝
+  [PASS] B/丢弃 丢弃去向：停录第 2 帧已拒绝
+  [PASS] B/丢弃 两帧之后旧段仍是 4 帧、索引仍已提交（不许加回帧）
+  [PASS] B/丢弃 停录期间没有为这两帧新增任何片段
+  [PASS] B/丢弃 后挡开录
+  [PASS] B/丢弃 后挡第 1 帧进后挡
+  [PASS] B/丢弃 后挡第 2 帧进后挡
+  [PASS] B/丢弃 后挡两帧只出现在后挡段
+  [PASS] B/丢弃 前挡此时仍只有旧段（后挡帧没串进前挡）
+  [PASS] B/丢弃 前挡开录
+  [PASS] B/丢弃 开录后一帧：新段帧数=1（寄存=含停录两帧；丢弃=只有开录后这一帧），实测=1
+  [FAIL] B/丢弃 新帧回执带统一『回执=入段』标记
+         └─ newr={'id': 3, 'camera_id': 1, 'slot_no': 1, 'seq': 2, 'state': '写入中', 'frames': 1, 'index_state': '未提交', 'opened_at': '2026-12-02T06:34:43Z', 'sealed_at': None}
+  [PASS] B/丢弃 新段不是旧封口段（旧段没有被加回帧）
+  [PASS] B/丢弃 新段写完后旧段仍是 4 帧已提交
+  [PASS] B/丢弃 登记直通机（出生即停录，直接开录，不先走停录剧本）
+  [PASS] B/丢弃 无寄存时开录后第一帧仍按原路开新段（seq1/槽0/1帧/写入中/未提交）
+  [PASS] B/丢弃 原路新段的索引行是未提交
+  [PASS] B/丢弃 进程拉起健康
+  [PASS] B/丢弃 重启后旧段 4 帧、索引仍已提交
+  [PASS] B/丢弃 重启后走查 B 新段帧数=1 保持
+  [PASS] B/丢弃 重启后后挡段(2帧)与直通机新段(1帧)都在
+  [FAIL] B/丢弃 重启后采集回执仍可查
+         └─ count=None
+
+===== 走查 A（页面主剧本，随仓初始圆盘）去向=寄存 =====
+  [PASS] A/寄存 服务健康
+  [FAIL] A/寄存 环规可把停录来帧去向切到「寄存」
+         └─ status=200 rule={'id': 1, 'frames_per_seg': 4, 'full_policy': '覆盖最旧'}（旧代码没有 stopped_policy 字段时这里会红）
+  [PASS] A/寄存 圆盘可读
+  [PASS] A/寄存 前置：前挡两段旧封口均 4 帧、索引已提交
+  [PASS] A/寄存 前置：后挡尚无片段
+  [PASS] A/寄存 后挡开录（后挡这段时间仍在录）
+  [PASS] A/寄存 后挡第 1 帧进后挡自己的段（回执 frames=1）
+  [PASS] A/寄存 后挡第 2 帧进后挡自己的段（回执 frames=2）
+  [PASS] A/寄存 后挡两帧只出现在后挡唯一新段（frames=2），不进前挡
+  [PASS] A/寄存 后挡在录帧不产生寄存账
+  [PASS] A/寄存 后挡送帧期间前挡旧封口段指纹不变
+  [PASS] A/寄存 前挡按停录
+  [FAIL] A/寄存 停录第 1 帧被收下并寄存（回执 寄存，寄存数=1）
+         └─ status=409 resp={'detail': '机位未在录制'}
+  [FAIL] A/寄存 停录第 2 帧被收下并寄存（回执 寄存，寄存数=2）
+         └─ status=409 resp={'detail': '机位未在录制'}
+  [FAIL] A/寄存 寄存账在本名下按寄来顺序存两帧（不是一段写入中）
+         └─ pending=None
+  [FAIL] A/寄存 采集回执记录两条『寄存』，可据此看出停录帧没钻旧段
+         └─ receipts=[]
+  [PASS] A/寄存 停录两帧后：旧封口段帧数/状态/封口时间与已提交索引逐字段不变
+  [PASS] A/寄存 片段册（页面 /片段）里旧段仍是 4 帧、已封口、索引已提交
+  [PASS] A/寄存 寄存帧没有变成一段写入中（停录期间前挡无写入中段）
+  [FAIL] A/寄存 环面能看到前挡名下寄存 2 帧
+         └─ face={'camera': {'id': 1, 'name': '前挡', 'mount': '前风挡', 'rec_state': '停录'}, 'card': {'id': 1, 'camera_id': 1, 'label': '前卡', 'slot_count': 6}, 'rules': {'id': 1, 'frames_per_seg': 4, 'full_policy': '覆盖最旧'}, 'slots': [{'slot_no': 0, 'state': '已封口', 'seq': 1, 'frames': 4, 'index_state': '已提交', 'segment_id': 1}, {'slot_no': 1, 'state': '已封口', 'seq': 2, 'frames': 4, 'index_state': '已提交', 'segment_id': 2}, {'slot_no': 2, 'state': '空', 'seq': None, 'frames': 0, 'index_state': None, 'segment_id': None}, {'slot_no': 3, 'state': '空', 'seq': None, 'frames': 0, 'index_state': None, 'segment_id': None}, {'slot_no': 4, 'state': '空', 'seq': None, 'frames': 0, 'index_state': None, 'segment_id': None}, {'slot_no': 5, 'state': '空', 'seq': None, 'frames': 0, 'index_state': None, 'segment_id': None}]}
+  [PASS] A/寄存 登记断笔测试机位
+  [PASS] A/寄存 门槛数量的一笔送到一半断开：片段/寄存/回执都回到这笔之前
+  [PASS] A/寄存 登记门槛足帧机位
+  [FAIL] A/寄存 停录下一笔送满门槛 4 帧，全部寄存
+         └─ status=404 batch={'detail': 'Not Found'}
+  [PASS] A/寄存 开录前这 4 帧只是寄存，没有变成片段
+  [PASS] A/寄存 门槛足帧机位开录
+  [FAIL] A/寄存 寄存够门槛：开录后第一段直接是 4 帧已封口+索引已提交（寄存没被抹掉）
+         └─ sealed=[]
+  [FAIL] A/寄存 4 条寄存全部按序吃进该封口段并留 provenance
+         └─ pending=[]
+  [PASS] A/寄存 封口之后的开录新帧走新段（1 帧写入中），封口段仍 4 帧
+  [PASS] A/寄存 前挡重新开录
+  [FAIL] A/寄存 开录即把寄存全部吃光（有效寄存数归零）
+         └─ pending=None
+  [FAIL] A/寄存 开录后第一段是新段（seq3/槽2），先装入寄存两帧（frames=2）
+         └─ drain_seg=[]
+  [FAIL] A/寄存 开录后再送一帧：新段帧数=3（两帧寄存+这一帧），实测=1
+         └─ status=200 resp={'id': 5, 'camera_id': 1, 'slot_no': 2, 'seq': 3, 'state': '写入中', 'frames': 1, 'index_state': '未提交', 'opened_at': '2026-12-02T06:34:52Z', 'sealed_at': None}
+  [FAIL] A/寄存 入段采集回执带统一『回执=入段』标记（回执账与片段同笔）
+         └─ resp={'id': 5, 'camera_id': 1, 'slot_no': 2, 'seq': 3, 'state': '写入中', 'frames': 1, 'index_state': '未提交', 'opened_at': '2026-12-02T06:34:52Z', 'sealed_at': None}
+  [PASS] A/寄存 全程结束：旧封口段帧数与已提交索引仍是已提交
+  [PASS] A/寄存 新段是新 id，没有改写旧段索引
+  [PASS] A/寄存 后挡自己的段始终只有那两帧
+  [PASS] A/寄存 进程拉起后服务健康
+  [PASS] A/寄存 重启后机位状态仍在（前/后挡录制中）
+  [PASS] A/寄存 重启后旧段仍是 4 帧已封口、索引仍已提交
+  [FAIL] A/寄存 重启后新段结果还在：frames=3
+         └─ new_after={'id': 5, 'camera_id': 1, 'slot_no': 2, 'seq': 3, 'state': '写入中', 'frames': 1, 'index_state': '未提交', 'opened_at': '2026-12-02T06:34:52Z', 'sealed_at': None, 'camera_name': '前挡'}
+  [PASS] A/寄存 重启后后挡段仍在且帧数不变
+  [FAIL] A/寄存 重启后采集回执账还在（条数 0）
+         └─ api_count=None disk_count=0
+  [FAIL] A/寄存 重启后寄存消化关系仍在（两帧指向新段 5）
+         └─ pending=[]
+
+===== 走查 B（停录后来帧专条：前挡仅一段 4 帧已封口）去向=寄存 =====
+  [PASS] B/寄存 服务健康
+  [FAIL] B/寄存 前置圆盘环规去向=寄存
+         └─ rule={'id': 1, 'frames_per_seg': 4, 'full_policy': '覆盖最旧'}
+  [PASS] B/寄存 前置：前挡恰好一段 4 帧已封口、索引已提交、机位停录
+  [PASS] B/寄存 前挡机位状态=停录
+  [PASS] B/寄存 两帧发送中途掐断：旧段帧数不变、寄存数/封口数/回执都回到这笔之前
+  [FAIL] B/寄存 停录第 1 帧寄存（第一帧收下/第二帧也按序收下）
+         └─ st=409 r={'detail': '机位未在录制'}
+  [FAIL] B/寄存 停录第 2 帧寄存（第一帧收下/第二帧也按序收下）
+         └─ st=409 r={'detail': '机位未在录制'}
+  [PASS] B/寄存 两帧之后旧段仍是 4 帧、索引仍已提交（不许加回帧）
+  [PASS] B/寄存 停录期间没有为这两帧新增任何片段
+  [PASS] B/寄存 后挡开录
+  [PASS] B/寄存 后挡第 1 帧进后挡
+  [PASS] B/寄存 后挡第 2 帧进后挡
+  [PASS] B/寄存 后挡两帧只出现在后挡段
+  [PASS] B/寄存 前挡此时仍只有旧段（后挡帧没串进前挡）
+  [PASS] B/寄存 前挡开录
+  [FAIL] B/寄存 开录后一帧：新段帧数=3（寄存=含停录两帧；丢弃=只有开录后这一帧），实测=1
+         └─ st=200 newr={'id': 3, 'camera_id': 1, 'slot_no': 1, 'seq': 2, 'state': '写入中', 'frames': 1, 'index_state': '未提交', 'opened_at': '2026-12-02T06:34:59Z', 'sealed_at': None}
+  [FAIL] B/寄存 新帧回执带统一『回执=入段』标记
+         └─ newr={'id': 3, 'camera_id': 1, 'slot_no': 1, 'seq': 2, 'state': '写入中', 'frames': 1, 'index_state': '未提交', 'opened_at': '2026-12-02T06:34:59Z', 'sealed_at': None}
+  [PASS] B/寄存 新段不是旧封口段（旧段没有被加回帧）
+  [PASS] B/寄存 新段写完后旧段仍是 4 帧已提交
+  [PASS] B/寄存 登记直通机（出生即停录，直接开录，不先走停录剧本）
+  [PASS] B/寄存 无寄存时开录后第一帧仍按原路开新段（seq1/槽0/1帧/写入中/未提交）
+  [PASS] B/寄存 原路新段的索引行是未提交
+  [PASS] B/寄存 进程拉起健康
+  [PASS] B/寄存 重启后旧段 4 帧、索引仍已提交
+  [FAIL] B/寄存 重启后走查 B 新段帧数=3 保持
+         └─ new_after={'id': 3, 'camera_id': 1, 'slot_no': 1, 'seq': 2, 'state': '写入中', 'frames': 1, 'index_state': '未提交', 'opened_at': '2026-12-02T06:34:59Z', 'sealed_at': None, 'camera_name': '前挡'}
+  [PASS] B/寄存 重启后后挡段(2帧)与直通机新段(1帧)都在
+  [FAIL] B/寄存 重启后采集回执仍可查
+         └─ count=None
+
+===== 反向性总核对（同一剧本两种去向，结果必须相反） =====
+  [FAIL] 走查 A：丢弃新段=1 帧（仅开录后新帧），寄存新段=1 帧（含停录两帧），相反且差 2
+         └─ measured={'丢弃': {'A': {'new_frames': 1, 'new_seg_id': 4, 'port': 45471}, 'B': {'new_frames': 1, 'new_seg_id': 3}}, '寄存': {'A': {'new_frames': 1, 'new_seg_id': 5, 'port': 37305}, 'B': {'new_frames': 1, 'new_seg_id': 3}}}
+  [FAIL] 走查 B：丢弃新段=1 帧（仅开录后新帧），寄存新段=1 帧（含停录两帧），相反且差 2
+         └─ measured={'丢弃': {'A': {'new_frames': 1, 'new_seg_id': 4, 'port': 45471}, 'B': {'new_frames': 1, 'new_seg_id': 3}}, '寄存': {'A': {'new_frames': 1, 'new_seg_id': 5, 'port': 37305}, 'B': {'new_frames': 1, 'new_seg_id': 3}}}
+
+==================================================
+断言合计 135 条：PASS 102，FAIL 33，SKIP 1
+失败条目：
+  - A/丢弃 环规可把停录来帧去向切到「丢弃」 ｜status=200 rule={'id': 1, 'frames_per_seg': 4, 'full_policy': '覆盖最旧'}（旧代码没有 stopped_policy 字段时这里会红）
+  - A/丢弃 丢弃去向：寄存账为空 ｜pending=None
+  - A/丢弃 采集回执记录两条『拒绝/丢弃』，停录送帧被拒可查 ｜receipts=[]
+  - A/丢弃 入段采集回执带统一『回执=入段』标记（回执账与片段同笔） ｜resp={'id': 4, 'camera_id': 1, 'slot_no': 2, 'seq': 3, 'state': '写入中', 'frames': 1, 'index_state': '未提交', 'opened_at': '2026-12-02T06:34:31Z', 'sealed_at': None}
+  - A/丢弃 重启后采集回执账还在（条数 0） ｜api_count=None disk_count=0
+  - B/丢弃 前置圆盘环规去向=丢弃 ｜rule={'id': 1, 'frames_per_seg': 4, 'full_policy': '覆盖最旧'}
+  - B/丢弃 新帧回执带统一『回执=入段』标记 ｜newr={'id': 3, 'camera_id': 1, 'slot_no': 1, 'seq': 2, 'state': '写入中', 'frames': 1, 'index_state': '未提交', 'opened_at': '2026-12-02T06:34:43Z', 'sealed_at': None}
+  - B/丢弃 重启后采集回执仍可查 ｜count=None
+  - A/寄存 环规可把停录来帧去向切到「寄存」 ｜status=200 rule={'id': 1, 'frames_per_seg': 4, 'full_policy': '覆盖最旧'}（旧代码没有 stopped_policy 字段时这里会红）
+  - A/寄存 停录第 1 帧被收下并寄存（回执 寄存，寄存数=1） ｜status=409 resp={'detail': '机位未在录制'}
+  - A/寄存 停录第 2 帧被收下并寄存（回执 寄存，寄存数=2） ｜status=409 resp={'detail': '机位未在录制'}
+  - A/寄存 寄存账在本名下按寄来顺序存两帧（不是一段写入中） ｜pending=None
+  - A/寄存 采集回执记录两条『寄存』，可据此看出停录帧没钻旧段 ｜receipts=[]
+  - A/寄存 环面能看到前挡名下寄存 2 帧 ｜face={'camera': {'id': 1, 'name': '前挡', 'mount': '前风挡', 'rec_state': '停录'}, 'card': {'id': 1, 'camera_id': 1, 'label': '前卡', 'slot_count': 6}, 'rules': {'id': 1, 'frames_per_seg': 4, 'full_policy': '覆盖最旧'}, 'slots': [{'slot_no': 0, 'state': '已封口', 'seq': 1, 'frames': 4, 'index_state': '已提交', 'segment_id': 1}, {'slot_no': 1, 'state': '已封口', 'seq': 2, 'frames': 4, 'index_state': '已提交', 'segment_id': 2}, {'slot_no': 2, 'state': '空', 'seq': None, 'frames': 0, 'index_state': None, 'segment_id': None}, {'slot_no': 3, 'state': '空', 'seq': None, 'frames': 0, 'index_state': None, 'segment_id': None}, {'slot_no': 4, 'state': '空', 'seq': None, 'frames': 0, 'index_state': None, 'segment_id': None}, {'slot_no': 5, 'state': '空', 'seq': None, 'frames': 0, 'index_state': None, 'segment_id': None}]}
+  - A/寄存 停录下一笔送满门槛 4 帧，全部寄存 ｜status=404 batch={'detail': 'Not Found'}
+  - A/寄存 寄存够门槛：开录后第一段直接是 4 帧已封口+索引已提交（寄存没被抹掉） ｜sealed=[]
+  - A/寄存 4 条寄存全部按序吃进该封口段并留 provenance ｜pending=[]
+  - A/寄存 开录即把寄存全部吃光（有效寄存数归零） ｜pending=None
+  - A/寄存 开录后第一段是新段（seq3/槽2），先装入寄存两帧（frames=2） ｜drain_seg=[]
+  - A/寄存 开录后再送一帧：新段帧数=3（两帧寄存+这一帧），实测=1 ｜status=200 resp={'id': 5, 'camera_id': 1, 'slot_no': 2, 'seq': 3, 'state': '写入中', 'frames': 1, 'index_state': '未提交', 'opened_at': '2026-12-02T06:34:52Z', 'sealed_at': None}
+  - A/寄存 入段采集回执带统一『回执=入段』标记（回执账与片段同笔） ｜resp={'id': 5, 'camera_id': 1, 'slot_no': 2, 'seq': 3, 'state': '写入中', 'frames': 1, 'index_state': '未提交', 'opened_at': '2026-12-02T06:34:52Z', 'sealed_at': None}
+  - A/寄存 重启后新段结果还在：frames=3 ｜new_after={'id': 5, 'camera_id': 1, 'slot_no': 2, 'seq': 3, 'state': '写入中', 'frames': 1, 'index_state': '未提交', 'opened_at': '2026-12-02T06:34:52Z', 'sealed_at': None, 'camera_name': '前挡'}
+  - A/寄存 重启后采集回执账还在（条数 0） ｜api_count=None disk_count=0
+  - A/寄存 重启后寄存消化关系仍在（两帧指向新段 5） ｜pending=[]
+  - B/寄存 前置圆盘环规去向=寄存 ｜rule={'id': 1, 'frames_per_seg': 4, 'full_policy': '覆盖最旧'}
+  - B/寄存 停录第 1 帧寄存（第一帧收下/第二帧也按序收下） ｜st=409 r={'detail': '机位未在录制'}
+  - B/寄存 停录第 2 帧寄存（第一帧收下/第二帧也按序收下） ｜st=409 r={'detail': '机位未在录制'}
+  - B/寄存 开录后一帧：新段帧数=3（寄存=含停录两帧；丢弃=只有开录后这一帧），实测=1 ｜st=200 newr={'id': 3, 'camera_id': 1, 'slot_no': 1, 'seq': 2, 'state': '写入中', 'frames': 1, 'index_state': '未提交', 'opened_at': '2026-12-02T06:34:59Z', 'sealed_at': None}
+  - B/寄存 新帧回执带统一『回执=入段』标记 ｜newr={'id': 3, 'camera_id': 1, 'slot_no': 1, 'seq': 2, 'state': '写入中', 'frames': 1, 'index_state': '未提交', 'opened_at': '2026-12-02T06:34:59Z', 'sealed_at': None}
+  - B/寄存 重启后走查 B 新段帧数=3 保持 ｜new_after={'id': 3, 'camera_id': 1, 'slot_no': 1, 'seq': 2, 'state': '写入中', 'frames': 1, 'index_state': '未提交', 'opened_at': '2026-12-02T06:34:59Z', 'sealed_at': None, 'camera_name': '前挡'}
+  - B/寄存 重启后采集回执仍可查 ｜count=None
+  - 走查 A：丢弃新段=1 帧（仅开录后新帧），寄存新段=1 帧（含停录两帧），相反且差 2 ｜measured={'丢弃': {'A': {'new_frames': 1, 'new_seg_id': 4, 'port': 45471}, 'B': {'new_frames': 1, 'new_seg_id': 3}}, '寄存': {'A': {'new_frames': 1, 'new_seg_id': 5, 'port': 37305}, 'B': {'new_frames': 1, 'new_seg_id': 3}}}
+  - 走查 B：丢弃新段=1 帧（仅开录后新帧），寄存新段=1 帧（含停录两帧），相反且差 2 ｜measured={'丢弃': {'A': {'new_frames': 1, 'new_seg_id': 4, 'port': 45471}, 'B': {'new_frames': 1, 'new_seg_id': 3}}, '寄存': {'A': {'new_frames': 1, 'new_seg_id': 5, 'port': 37305}, 'B': {'new_frames': 1, 'new_seg_id': 3}}}
+报告已写: /tmp/reelring-script-runs/latest-report.json
+结论: 存在失败 ❌ —— 脚本先在现采集回执上失败；改实现到与所听去向一致后重跑本脚本。
